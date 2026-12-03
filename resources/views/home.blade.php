@@ -16,9 +16,7 @@
             </h1>
 
             <p>
-                Raffi Auto Care hadir untuk membantu menjaga kondisi
-                kendaraan Anda melalui layanan perawatan dan pemeriksaan
-                mobil yang praktis dan terpercaya.
+                {{ $profil->deskripsi ?? 'Raffi Auto Care hadir untuk membantu menjaga kondisi kendaraan Anda melalui layanan perawatan dan pemeriksaan mobil yang praktis dan terpercaya.' }}
             </p>
 
             <a href="{{ route('layanan') }}" class="btn-red">
@@ -48,14 +46,14 @@
 
             <div class="col-md-4 info-item">
                 <h5>Jam Operasional</h5>
-                <p>Setiap hari, pukul 09.00–18.00 WIB</p>
+                <p>{{ $profil->jam_operasional ?? 'Setiap hari, pukul 09.00–18.00 WIB' }}</p>
             </div>
         </div>
     </div>
 </div>
 
 <!-- TENTANG SINGKAT -->
-<section id="tentang">
+<section class="content-section" id="tentang">
     <div class="container">
         <div class="row align-items-center g-5">
             <div class="col-lg-6">
@@ -112,6 +110,52 @@
         </a>
     </div>
 </section>
+
+<!-- ARTIKEL & TIPS OTOMOTIF -->
+@if($articles->count() > 0)
+<section class="content-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <div class="section-label">ARTIKEL & TIPS</div>
+            <h2 class="section-title">Edukasi Perawatan Kendaraan</h2>
+        </div>
+
+        <div class="row g-4">
+            @foreach($articles as $a)
+            <div class="col-md-4">
+                <div class="service-card d-flex flex-column">
+                    <img src="{{ Str::startsWith($a->gambar, 'images/') ? asset($a->gambar) : asset('storage/'.$a->gambar) }}" alt="{{ $a->judul }}" class="service-image">
+                    <div class="service-content d-flex flex-column flex-grow-1">
+                        <small class="text-danger fw-bold">Oleh: {{ $a->penulis }}</small>
+                        <h5 class="mt-1">{{ $a->judul }}</h5>
+                        <p class="flex-grow-1">{{ Str::limit($a->konten, 110) }}</p>
+                        <button type="button" class="service-detail-btn mt-2" data-bs-toggle="modal" data-bs-target="#artikelModal{{ $a->id }}">
+                            Baca Selengkapnya
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="artikelModal{{ $a->id }}" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title fw-bold">{{ $a->judul }}</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                        </div>
+                        <div class="modal-body">
+                            <img src="{{ Str::startsWith($a->gambar, 'images/') ? asset($a->gambar) : asset('storage/'.$a->gambar) }}" alt="{{ $a->judul }}" class="modal-service-image">
+                            <p class="text-danger fw-semibold small mb-3">Ditulis oleh: {{ $a->penulis }}</p>
+                            <p style="line-height: 1.9; color: #333; white-space: pre-line;">{{ $a->konten }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
 
 <!-- CTA -->
 <section class="cta-section">

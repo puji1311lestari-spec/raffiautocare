@@ -3,11 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>@yield('title', 'Raffi Auto Care')</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
@@ -55,6 +53,23 @@
             color: #d71920;
         }
 
+        .btn-login-nav {
+            background: #d71920;
+            color: #fff !important;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: .3s;
+            display: inline-block;
+        }
+
+        .btn-login-nav:hover {
+            background: #b81218;
+            color: #fff !important;
+        }
+
         .hero {
             min-height: 540px;
             display: flex;
@@ -70,6 +85,13 @@
         .hero-content {
             max-width: 720px;
             padding: 80px 0;
+        }
+
+        .hero-label {
+            color: #ff4545;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
         }
 
         .hero h1 {
@@ -120,6 +142,7 @@
             color: white;
         }
 
+        .btn-outline,
         .btn-outline-white {
             display: inline-block;
             color: white;
@@ -131,6 +154,7 @@
             margin-left: 8px;
         }
 
+        .btn-outline:hover,
         .btn-outline-white:hover {
             background: white;
             color: #222;
@@ -360,55 +384,46 @@
                 height: 280px;
             }
 
+            .btn-outline,
             .btn-outline-white {
                 margin: 12px 0 0;
             }
         }
     </style>
 </head>
-
 <body>
 
     <nav class="navbar navbar-expand-lg sticky-top">
         <div class="container">
-
             <a class="navbar-brand" href="{{ route('home') }}">
                 RAFFI <span>AUTO CARE</span>
             </a>
 
-            <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#navbarMenu"
-                aria-controls="navbarMenu"
-                aria-expanded="false"
-                aria-label="Buka navigasi">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu" aria-controls="navbarMenu" aria-expanded="false" aria-label="Buka navigasi">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse" id="navbarMenu">
-                <ul class="navbar-nav ms-auto">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}"
-                           href="{{ route('home') }}">Beranda</a>
+                        <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Beranda</a>
                     </li>
-
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('tentang') ? 'active' : '' }}"
-                           href="{{ route('tentang') }}">Tentang Kami</a>
+                        <a class="nav-link {{ request()->routeIs('tentang') ? 'active' : '' }}" href="{{ route('tentang') }}">Tentang Kami</a>
                     </li>
-
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('layanan') ? 'active' : '' }}"
-                           href="{{ route('layanan') }}">Layanan</a>
+                        <a class="nav-link {{ request()->routeIs('layanan') ? 'active' : '' }}" href="{{ route('layanan') }}">Layanan</a>
                     </li>
-
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('kontak') ? 'active' : '' }}"
-                           href="{{ route('kontak') }}">Kontak</a>
+                        <a class="nav-link {{ request()->routeIs('kontak') ? 'active' : '' }}" href="{{ route('kontak') }}">Kontak</a>
+                    </li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a class="btn-login-nav" href="{{ route('login') }}">
+                            {{ session()->has('admin_id') ? 'Dashboard Admin' : 'Login Admin' }}
+                        </a>
                     </li>
                 </ul>
             </div>
-
         </div>
     </nav>
 
@@ -418,13 +433,10 @@
 
     <footer>
         <div class="container">
-            &copy; {{ date('Y') }}
-            <strong>Raffi Auto Care</strong>.
-            Company Profile Bengkel Mobil.
+            &copy; {{ date('Y') }} <strong>Raffi Auto Care</strong>. Company Profile Bengkel Mobil.
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
